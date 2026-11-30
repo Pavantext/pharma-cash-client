@@ -1,0 +1,7 @@
+onlyBuiltDependencies:
+  - esbuild
+  - "@biomejs/biome"
+
+ignoredBuiltDependencies:
+  - sharp
+  - unrs-resolver

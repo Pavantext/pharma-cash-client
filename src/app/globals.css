@@ -1,0 +1,392 @@
+@import "tailwindcss";
+@import "@heroui/styles";
+
+/*
+ * PharmaCash — "Apothecary slip"
+ * Warm prescription-pad paper, deep ink green, a saffron rubber-stamp seal.
+ * HeroUI reads the variables below, so its components inherit the same look.
+ */
+
+:root,
+.light,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Paper & ink */
+  --paper: #f4eee2;
+  --paper-deep: #e9e0ce;
+  --slip: #fffcf5;
+  --ink: #10241d;
+  --ink-soft: #3b4a42;
+  --rule: #d8ccb4;
+
+  /* Brand */
+  --ink-green: #0e4b3b;
+  --ink-green-hover: #0b3d30;
+  --ink-green-tint: #dfe9df;
+  --seal: #c8701a;
+  --seal-tint: #f6e3c8;
+
+  /* Status (named for what they look like on paper) */
+  --leaf: #2e7a4d;
+  --leaf-tint: #dcecdf;
+  --turmeric: #a86a0c;
+  --turmeric-tint: #f5e7c4;
+  --brick: #a8372b;
+  --brick-tint: #f5dcd6;
+
+  /* HeroUI theme variables */
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --surface: var(--slip);
+  --surface-foreground: var(--ink);
+  --surface-secondary: #f1eadb;
+  --surface-secondary-foreground: var(--ink);
+  --surface-tertiary: var(--paper-deep);
+  --surface-tertiary-foreground: var(--ink);
+  --overlay: var(--slip);
+  --overlay-foreground: var(--ink);
+  --muted: #6b6758;
+  --default: #ece4d3;
+  --default-foreground: var(--ink);
+  --accent: var(--ink-green);
+  --accent-foreground: #fffcf5;
+  --success: var(--leaf);
+  --success-foreground: #fffcf5;
+  --warning: var(--turmeric);
+  --warning-foreground: #fffcf5;
+  --danger: var(--brick);
+  --danger-foreground: #fffcf5;
+  --border: #e0d5c0;
+  --separator: var(--rule);
+  --focus: var(--seal);
+  --link: var(--ink-green);
+  --backdrop: rgba(16, 36, 29, 0.42);
+  --segment: var(--slip);
+  --segment-foreground: var(--ink);
+
+  --field-background: var(--slip);
+  --field-foreground: var(--ink);
+  --field-placeholder: #8a8574;
+  --field-border: #d9ceb8;
+  --field-border-width: 1.5px;
+
+  --radius: 0.75rem;
+  --field-radius: 0.95rem;
+
+  --surface-shadow:
+    0 1px 0 0 rgba(255, 255, 255, 0.7) inset, 0 1px 2px 0 rgba(60, 45, 20, 0.06),
+    0 8px 24px -12px rgba(60, 45, 20, 0.18);
+  --overlay-shadow: 0 -8px 40px -12px rgba(16, 36, 29, 0.35);
+  --field-shadow: none;
+  --skeleton-animation: shimmer;
+
+  /* Fonts (self-hosted via @fontsource, so they work offline in the PWA) */
+  --app-font-sans:
+    "Anek Latin Variable", "Anek Kannada Variable", "Anek Telugu Variable",
+    system-ui, sans-serif;
+  --app-font-display:
+    "Fraunces Variable", "Anek Kannada Variable", "Anek Telugu Variable",
+    Georgia, serif;
+  --app-font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-deep: var(--paper-deep);
+  --color-slip: var(--slip);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-rule: var(--rule);
+  --color-ink-green: var(--ink-green);
+  --color-ink-green-hover: var(--ink-green-hover);
+  --color-ink-green-tint: var(--ink-green-tint);
+  --color-seal: var(--seal);
+  --color-seal-tint: var(--seal-tint);
+  --color-leaf: var(--leaf);
+  --color-leaf-tint: var(--leaf-tint);
+  --color-turmeric: var(--turmeric);
+  --color-turmeric-tint: var(--turmeric-tint);
+  --color-brick: var(--brick);
+  --color-brick-tint: var(--brick-tint);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+
+  --font-sans: var(--app-font-sans);
+  --font-display: var(--app-font-display);
+  --font-mono: var(--app-font-mono);
+}
+
+@theme {
+  --animate-stamp: stamp 620ms cubic-bezier(0.2, 0.9, 0.25, 1.15) both;
+  --animate-ink: ink 900ms ease-out both;
+  --animate-slip-in: slip-in 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-tick: tick 360ms cubic-bezier(0.3, 1.6, 0.5, 1) both;
+  --animate-rise: rise 280ms ease-out both;
+
+  @keyframes stamp {
+    0% {
+      opacity: 0;
+      transform: scale(2.4) rotate(-32deg);
+    }
+    55% {
+      opacity: 1;
+      transform: scale(0.9) rotate(-10deg);
+    }
+    75% {
+      transform: scale(1.04) rotate(-13deg);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1) rotate(-12deg);
+    }
+  }
+  @keyframes ink {
+    0% {
+      opacity: 0.55;
+      transform: scale(0.6);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.9);
+    }
+  }
+  @keyframes slip-in {
+    from {
+      opacity: 0;
+      transform: translateY(14px) rotate(-0.4deg);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes tick {
+    0% {
+      transform: scale(0.2);
+      opacity: 0;
+    }
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--app-font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    /* Subtle paper fibre */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.27 0 0 0 0 0.12 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  ::selection {
+    background: var(--seal-tint);
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    outline: 2.5px solid var(--seal);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Display type: soft, slightly "wonky" Fraunces — like a hand-set pharmacy label. */
+  .font-display {
+    font-family: var(--app-font-display);
+    font-variation-settings:
+      "SOFT" 100,
+      "WONK" 1,
+      "opsz" 96;
+    letter-spacing: -0.015em;
+  }
+
+  /* Indic scripts don't have Fraunces glyphs; give their headings a touch more weight. */
+  :lang(kn) .font-display,
+  :lang(te) .font-display {
+    font-weight: 650;
+    letter-spacing: 0;
+  }
+
+  .eyebrow {
+    font-family: var(--app-font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* The prescription slip: paper card with ticket notches on the tear line. */
+  .slip {
+    position: relative;
+    background: var(--slip);
+    border-radius: 1.25rem;
+    box-shadow: var(--surface-shadow);
+  }
+
+  /*
+   * Tickets are two pieces — a head and a stub — notched where they meet, so the
+   * notches always line up with the dashed tear line whatever the content height.
+   */
+  .ticket {
+    --notch: 11px;
+    filter: drop-shadow(0 1px 1px rgba(60, 45, 20, 0.07))
+      drop-shadow(0 10px 16px rgba(60, 45, 20, 0.11));
+  }
+  .ticket-head,
+  .ticket-stub {
+    background: var(--slip);
+  }
+  .ticket-head {
+    border-radius: 1.25rem 1.25rem 0 0;
+    -webkit-mask:
+      radial-gradient(circle var(--notch) at 0 100%, #0000 98%, #000) left / 51%
+      100% no-repeat,
+      radial-gradient(circle var(--notch) at 100% 100%, #0000 98%, #000) right /
+      51% 100% no-repeat;
+    mask:
+      radial-gradient(circle var(--notch) at 0 100%, #0000 98%, #000) left / 51%
+      100% no-repeat,
+      radial-gradient(circle var(--notch) at 100% 100%, #0000 98%, #000) right /
+      51% 100% no-repeat;
+  }
+  .ticket-stub {
+    border-radius: 0 0 1.25rem 1.25rem;
+    background-image: linear-gradient(
+      to right,
+      var(--rule) 0 55%,
+      transparent 55% 100%
+    );
+    background-size: 12px 2px;
+    background-repeat: repeat-x;
+    background-position: 0 0;
+    -webkit-mask:
+      radial-gradient(circle var(--notch) at 0 0, #0000 98%, #000) left / 51%
+      100% no-repeat,
+      radial-gradient(circle var(--notch) at 100% 0, #0000 98%, #000) right /
+      51% 100% no-repeat;
+    mask:
+      radial-gradient(circle var(--notch) at 0 0, #0000 98%, #000) left / 51%
+      100% no-repeat,
+      radial-gradient(circle var(--notch) at 100% 0, #0000 98%, #000) right /
+      51% 100% no-repeat;
+  }
+
+  /* A row of punched holes, like the edge of a perforated pad. */
+  .perforation {
+    height: 10px;
+    background-image: radial-gradient(
+      circle at 6px 5px,
+      var(--paper-deep) 3.2px,
+      transparent 3.6px
+    );
+    background-size: 14px 10px;
+    background-repeat: repeat-x;
+    opacity: 0.9;
+  }
+
+  /* Ruled lines, like a prescription pad. */
+  .ruled {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0 31px,
+      color-mix(in srgb, var(--rule) 55%, transparent) 31px 32px
+    );
+  }
+
+  .tap {
+    transition:
+      transform 140ms ease,
+      box-shadow 140ms ease,
+      background-color 140ms ease;
+  }
+  .tap:active {
+    transform: scale(0.985);
+  }
+
+  .safe-bottom {
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), 0.5rem);
+  }
+}
+
+/* HeroUI tweaks for touch: bigger targets, friendlier fields. */
+@layer components {
+  .button {
+    min-height: 3rem;
+    border-radius: 999px;
+    font-weight: 600;
+    letter-spacing: 0.005em;
+  }
+  .button--sm {
+    min-height: 2.5rem;
+  }
+  .input,
+  .input-group {
+    min-height: 3.25rem;
+    font-size: 1.0625rem;
+  }
+  .label {
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    /* biome-ignore lint/complexity/noImportantStyles: reduced-motion must override animations */
+    animation-duration: 1ms !important;
+    /* biome-ignore lint/complexity/noImportantStyles: reduced-motion must override animations */
+    animation-iteration-count: 1 !important;
+    /* biome-ignore lint/complexity/noImportantStyles: reduced-motion must override animations */
+    transition-duration: 1ms !important;
+  }
+}
+
+/*
+ * Unlayered on purpose, so these win over Tailwind utilities:
+ * - Browsers' own password "reveal" buttons would sit next to ours.
+ * - Letter-spacing pulls apart Kannada/Telugu conjuncts, and the mono face has
+ *   no Indic glyphs, so labels switch to the body face in those languages.
+ */
+input::-ms-reveal,
+input::-ms-clear {
+  display: none;
+}
+
+:lang(kn) .font-mono,
+:lang(te) .font-mono,
+:lang(kn) .eyebrow,
+:lang(te) .eyebrow {
+  letter-spacing: normal;
+}
+
+:lang(kn) .eyebrow,
+:lang(te) .eyebrow {
+  font-family: var(--app-font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-transform: none;
+}
