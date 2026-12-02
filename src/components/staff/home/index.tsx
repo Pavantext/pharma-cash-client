@@ -1,6 +1,5 @@
 "use client";
 
-import { Chip } from "@heroui/react";
 import { ArrowRight, Store } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
@@ -12,7 +11,9 @@ import type { Branch } from "@/lib/api/types";
 import { firstName, greetingPeriod } from "@/lib/staff/people";
 import { STAFF_ROUTES } from "@/lib/staff/routing";
 import { useI18n } from "@/providers/locale-provider";
+import { CounterSection } from "./counter-section";
 import { primaryLinkClass, softLinkClass } from "./link-styles";
+import { MoneyGlanceSection } from "./money-glance-section";
 import { OwnerSetupSection } from "./owner-setup-section";
 import { TeamGlanceSection } from "./team-glance-section";
 
@@ -54,10 +55,11 @@ export function HomeScreen() {
         <NoBranchSlip />
       )}
 
-      <CounterPlaceholder />
+      <CounterSection hasBranch={Boolean(active_branch)} />
 
       {isAdmin ? (
         <>
+          <MoneyGlanceSection />
           <OwnerSetupSection />
           <TeamGlanceSection />
         </>
@@ -131,65 +133,5 @@ function NoBranchSlip() {
         <ArrowRight size={18} />
       </Link>
     </Slip>
-  );
-}
-
-function CounterPlaceholder() {
-  const { t } = useI18n();
-  return (
-    <Slip
-      variant="dashed"
-      className="flex items-start gap-4 p-5 animate-slip-in"
-      style={{ animationDelay: "80ms" }}
-    >
-      <RupeeCoin />
-      <div className="min-w-0 flex-1">
-        <div className="flex flex-wrap items-center gap-2">
-          <p className="font-display text-[1.35rem] leading-tight text-ink">
-            {t.home.counterTitle}
-          </p>
-          <Chip
-            size="sm"
-            variant="soft"
-            className="bg-seal-tint font-mono text-[0.7rem] font-semibold tracking-[0.12em] text-seal uppercase"
-          >
-            {t.home.comingNext}
-          </Chip>
-        </div>
-        <p className="mt-1.5 text-muted text-pretty">{t.home.counterHint}</p>
-      </div>
-    </Slip>
-  );
-}
-
-/** A saffron PharmaCash coin — the rupees customers will earn at the counter. */
-function RupeeCoin() {
-  return (
-    <svg
-      width="52"
-      height="52"
-      viewBox="0 0 52 52"
-      aria-hidden="true"
-      className="shrink-0"
-    >
-      <circle cx="26" cy="26" r="24" fill="var(--seal-tint)" />
-      <circle
-        cx="26"
-        cy="26"
-        r="19.5"
-        fill="none"
-        stroke="var(--seal)"
-        strokeWidth="1.4"
-        strokeDasharray="2 2.6"
-      />
-      <path
-        d="M19 17h14M19 22.5h14M19 17h4.5a5.5 5.5 0 0 1 0 11H19l10 8.5"
-        fill="none"
-        stroke="var(--seal)"
-        strokeWidth="2.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
   );
 }

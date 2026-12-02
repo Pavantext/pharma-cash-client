@@ -45,4 +45,13 @@ describe("security headers", () => {
       get(securityHeaders({ isDev: true }), "Cross-Origin-Opener-Policy"),
     ).toBe("same-origin-allow-popups");
   });
+
+  it("lets our own pages use the camera (QR scanning) and blob workers", () => {
+    const csp = contentSecurityPolicy({ isDev: false });
+    expect(csp).toContain("worker-src 'self' blob:");
+    const policy = get(securityHeaders({ isDev: false }), "Permissions-Policy");
+    expect(policy).toContain("camera=(self)");
+    expect(policy).toContain("microphone=()");
+    expect(policy).toContain("geolocation=()");
+  });
 });

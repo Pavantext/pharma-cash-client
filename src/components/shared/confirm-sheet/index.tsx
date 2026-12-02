@@ -49,7 +49,7 @@ export function ConfirmSheet({
         </>
       }
     >
-      <p className="pb-2 text-ink-soft">{body}</p>
+      <div className="pb-2 text-ink-soft">{body}</div>
     </BottomSheet>
   );
 }

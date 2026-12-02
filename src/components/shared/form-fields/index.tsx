@@ -29,7 +29,7 @@ type BaseFieldProps = {
 type TextInputFieldProps = BaseFieldProps & {
   placeholder?: string;
   type?: "text" | "email";
-  inputMode?: "text" | "email" | "numeric";
+  inputMode?: "text" | "email" | "numeric" | "decimal";
   autoComplete?: string;
   autoCapitalize?: "none" | "words" | "characters";
   maxLength?: number;

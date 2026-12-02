@@ -9,7 +9,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "PharmaCash",
     short_name: "PharmaCash",
     description: en.app.tagline,
-    start_url: "/staff",
+    start_url: "/",
     scope: "/",
     display: "standalone",
     orientation: "portrait",

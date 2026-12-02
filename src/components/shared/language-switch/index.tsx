@@ -8,16 +8,22 @@ import { useI18n } from "@/providers/locale-provider";
 export function LanguageSwitch({
   className,
   fullWidth,
+  onChange,
 }: {
   className?: string;
   fullWidth?: boolean;
+  /** Also told about the change (e.g. to save it to the customer's profile). */
+  onChange?: (locale: Locale) => void;
 }) {
   const { locale, setLocale, t } = useI18n();
   return (
     <Segmented<Locale>
       label={t.language.label}
       value={locale}
-      onChange={setLocale}
+      onChange={(next) => {
+        setLocale(next);
+        onChange?.(next);
+      }}
       fullWidth={fullWidth}
       className={className}
       options={LOCALES.map((id) => ({ id, label: t.language[id] }))}

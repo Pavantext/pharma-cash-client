@@ -7,6 +7,7 @@ import { ScreenMessage } from "@/components/shared/feedback";
 import { useSession } from "@/hooks/auth/use-session";
 import { useErrorMessage } from "@/hooks/shared/use-error-message";
 import { ApiClientError } from "@/lib/api/client";
+import { rememberMode } from "@/lib/customer/routing";
 import { STAFF_ROUTES } from "@/lib/staff/routing";
 import { useI18n } from "@/providers/locale-provider";
 
@@ -54,6 +55,11 @@ function SessionGateInner({ children }: { children: ReactNode }) {
       router.replace(STAFF_ROUTES.changePassword);
     }
   }, [isSignedOut, needsPasswordChange, pathname, searchParams, router]);
+
+  // Signed-in staff: open straight into the staff app from the home screen next time.
+  useEffect(() => {
+    if (session) rememberMode("staff");
+  }, [session]);
 
   if (isLoading) return <SessionSplash />;
 

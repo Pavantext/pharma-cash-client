@@ -10,6 +10,10 @@ export const STAFF_ROUTES = {
   team: "/staff/team",
   member: (id: string) => `/staff/team/detail?id=${encodeURIComponent(id)}`,
   branches: "/staff/branches",
+  give: "/staff/give",
+  collect: "/staff/collect",
+  wallet: "/staff/wallet",
+  money: "/staff/money",
 } as const;
 
 /** Where to send someone right after they sign in (or finish a required step). */

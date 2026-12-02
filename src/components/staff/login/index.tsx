@@ -2,6 +2,7 @@
 
 import { Button, Form, Spinner, toast } from "@heroui/react";
 import { ArrowRight } from "lucide-react";
+import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
   type FormEvent,
@@ -14,11 +15,13 @@ import { BrandMark, BrandSeal } from "@/components/shared/brand-mark";
 import { FormAlert } from "@/components/shared/feedback";
 import { PasswordField, PhoneField } from "@/components/shared/form-fields";
 import { LanguageSwitch } from "@/components/shared/language-switch";
+import { PaperScreen, Watermark } from "@/components/shared/paper-screen";
 import { Perforation, Slip } from "@/components/shared/slip";
 import { useLogin } from "@/hooks/auth/use-login";
 import { useSession } from "@/hooks/auth/use-session";
 import { useErrorMessage } from "@/hooks/shared/use-error-message";
 import type { SessionContext } from "@/lib/api/types";
+import { CUSTOMER_ROUTES, rememberMode } from "@/lib/customer/routing";
 import { fmt, type Messages } from "@/lib/i18n";
 import { firstName } from "@/lib/staff/people";
 import { nextStaffRoute } from "@/lib/staff/routing";
@@ -37,15 +40,6 @@ export function LoginScreen() {
     <Suspense fallback={<PaperScreen />}>
       <LoginContent />
     </Suspense>
-  );
-}
-
-/** Plain paper while we check whether this device is already signed in. */
-function PaperScreen() {
-  return (
-    <div className="grid min-h-dvh place-items-center" aria-busy="true">
-      <BrandSeal size={56} className="animate-pulse" />
-    </div>
   );
 }
 
@@ -224,6 +218,13 @@ function LoginContent() {
         <div className="mt-5 flex flex-col gap-2 px-1 text-[0.9rem] text-muted">
           <p>{t.login.forgot}</p>
           <p>{t.login.noAccount}</p>
+          <Link
+            href={CUSTOMER_ROUTES.home}
+            onClick={() => rememberMode("customer")}
+            className="tap -ml-1 inline-flex min-h-11 items-center self-start rounded-full px-1 font-semibold text-ink-green"
+          >
+            {t.wallet.customerLink}
+          </Link>
         </div>
 
         <footer className="mt-auto flex items-center justify-center gap-2 py-8 text-[0.88rem] text-ink-soft">
@@ -232,58 +233,5 @@ function LoginContent() {
         </footer>
       </div>
     </div>
-  );
-}
-
-/** A large, faint outline of the PharmaCash seal behind the header. */
-function Watermark() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 300 300"
-      className="pointer-events-none absolute -top-16 -right-24 size-[22rem] rotate-[-14deg] text-ink-green opacity-[0.07] sm:-right-10"
-    >
-      <circle
-        cx="150"
-        cy="150"
-        r="140"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="6"
-      />
-      <circle
-        cx="150"
-        cy="150"
-        r="124"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeDasharray="6 7"
-      />
-      <circle
-        cx="150"
-        cy="150"
-        r="84"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-      />
-      <rect
-        x="128"
-        y="88"
-        width="44"
-        height="124"
-        rx="12"
-        fill="currentColor"
-      />
-      <rect
-        x="88"
-        y="128"
-        width="124"
-        height="44"
-        rx="12"
-        fill="currentColor"
-      />
-    </svg>
   );
 }

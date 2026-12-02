@@ -1,7 +1,6 @@
-import { redirect } from "next/navigation";
+import { LandingScreen } from "@/components/landing";
 
-// The customer side of PharmaCash will live alongside /staff; for now the app
-// opens straight into the staff app.
+// "/" asks who this device is for (customer or staff) and remembers the answer.
 export default function Home() {
-  redirect("/staff");
+  return <LandingScreen />;
 }

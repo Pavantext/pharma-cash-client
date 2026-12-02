@@ -53,3 +53,32 @@ describe("errorMessage", () => {
     expect(errorMessage("weird", en)).toBe(en.errors.generic);
   });
 });
+
+describe("errorMessage for rewards", () => {
+  it.each([
+    "insufficient_float",
+    "amount_too_large",
+    "cannot_give_to_self",
+    "insufficient_balance",
+    "qr_invalid",
+    "qr_expired",
+    "qr_used",
+    "otp_invalid",
+    "otp_expired",
+    "otp_too_many_attempts",
+    "pin_invalid",
+    "pin_locked",
+    "pin_not_set",
+    "customer_not_found",
+    "channel_disabled",
+    "credit_not_cancellable",
+    "redemption_already_reversed",
+    "activation_invalid",
+    "activation_expired",
+    "weak_pin",
+    "branch_not_selected",
+  ] as const)("translates %s", (code) => {
+    expect(errorMessage(err(409, code), en)).toBe(en.errors[code]);
+    expect(errorMessage(err(409, code), kn)).toBe(kn.errors[code]);
+  });
+});

@@ -1,6 +1,13 @@
 "use client";
 
-import { House, IdCard, type LucideIcon, Store, Users } from "lucide-react";
+import {
+  House,
+  IdCard,
+  IndianRupee,
+  type LucideIcon,
+  Store,
+  Users,
+} from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { type ReactNode, useEffect } from "react";
@@ -32,6 +39,7 @@ function useNavItems(): NavItem[] {
     items.push(
       { href: STAFF_ROUTES.team, label: t.nav.team, icon: Users },
       { href: STAFF_ROUTES.branches, label: t.nav.branches, icon: Store },
+      { href: STAFF_ROUTES.money, label: t.nav.money, icon: IndianRupee },
     );
   }
   items.push({ href: STAFF_ROUTES.me, label: t.nav.me, icon: IdCard });
@@ -40,22 +48,25 @@ function useNavItems(): NavItem[] {
 
 function TabBar({ items, pathname }: { items: NavItem[]; pathname: string }) {
   const { t } = useI18n();
+  // Five tabs (owners) must still fit a 360px phone: tighter padding and type.
+  const crowded = items.length > 4;
   return (
     <nav
       aria-label={t.app.name}
       className="fixed inset-x-0 bottom-0 z-40 flex justify-center px-4 pb-[calc(env(safe-area-inset-bottom,0px)+0.75rem)] lg:hidden"
     >
-      <ul className="flex w-full max-w-md items-stretch gap-1 rounded-full border border-border bg-slip/95 p-1.5 shadow-[0_10px_30px_-12px_rgba(16,36,29,0.35)] backdrop-blur-md">
+      <ul className="flex w-full max-w-md items-stretch gap-0.5 rounded-full border border-border bg-slip/95 p-1.5 shadow-[0_10px_30px_-12px_rgba(16,36,29,0.35)] backdrop-blur-md">
         {items.map((item) => {
           const active = isActive(pathname, item.href);
           const Icon = item.icon;
           return (
-            <li key={item.href} className="flex-1">
+            <li key={item.href} className="min-w-0 flex-1">
               <Link
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "tap flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-full px-2 text-[0.78rem] font-semibold",
+                  "tap flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-full font-semibold",
+                  crowded ? "px-0.5 text-[0.7rem]" : "px-2 text-[0.78rem]",
                   active
                     ? "bg-ink-green text-slip shadow-[0_6px_14px_-8px_rgba(14,75,59,0.9)]"
                     : "text-ink-soft hover:bg-paper-deep/60",
@@ -66,7 +77,9 @@ function TabBar({ items, pathname }: { items: NavItem[]; pathname: string }) {
                   strokeWidth={active ? 2.4 : 2}
                   aria-hidden="true"
                 />
-                <span className="leading-tight">{item.label}</span>
+                <span className="max-w-full truncate leading-tight">
+                  {item.label}
+                </span>
               </Link>
             </li>
           );

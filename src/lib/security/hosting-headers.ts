@@ -37,7 +37,8 @@ export function contentSecurityPolicy(options: {
     "font-src 'self' data:",
     "img-src 'self' data: blob: https://lh3.googleusercontent.com",
     `frame-src ${GOOGLE_GSI}/`,
-    "worker-src 'self'",
+    // qr-scanner runs its decoder in a worker created from a blob: URL.
+    "worker-src 'self' blob:",
     "manifest-src 'self'",
     `connect-src ${connect.join(" ")}`,
     ...(isDev ? [] : ["upgrade-insecure-requests"]),
@@ -59,10 +60,11 @@ export function securityHeaders(
     { key: "X-Content-Type-Options", value: "nosniff" },
     { key: "X-Frame-Options", value: "DENY" },
     { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+    // Camera only for our own pages (staff scan the customer's payment QR).
     {
       key: "Permissions-Policy",
       value:
-        "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()",
+        "camera=(self), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()",
     },
   ];
   if (!isDev) {
